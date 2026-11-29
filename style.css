@@ -89,3 +89,43 @@ table.games.show-memo tr:has(+ tr.memo-row) td { border-bottom: 0; padding-botto
   .row { grid-template-columns: 1fr; gap: 2px; }
   select { max-width: 100%; }
 }
+
+/* 日付と BO3 */
+.small { font-size: 13px; }
+.strong { font-weight: 600; }
+.add-box input.text.date, .tour-head input.text.date { flex: 0 0 auto; width: auto; }
+.tour-head > .muted { font-size: 14px; }
+table.games tr.round td { background: var(--bg-sub); font-size: 14px; }
+table.games tr.round td span + span { margin-left: 1em; }
+table.games tr.round .win, table.games tr.round .lose { font-weight: 600; }
+.form .note { margin: 0 0 6px; font-size: 13px; color: var(--text-sub); }
+
+/* 公式大会のカレンダー */
+.cal-title { min-width: 7.5em; text-align: center; font-weight: 600; }
+.sec-head .cal-title + .btn { margin-left: 0; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.cal-wd { text-align: center; font-size: 12px; color: var(--text-sub); padding: 3px 0; background: var(--bg-sub); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cal-cell { min-height: 84px; padding: 3px 4px 5px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; min-width: 0; background: #fff; }
+.cal-cell.out { background: #fafaf8; }
+.cal-cell.out .cal-day { opacity: .45; }
+.cal-day { font-size: 13px; font-weight: 600; line-height: 22px; }
+.wd0 .cal-day, .cal-wd.wd0 { color: #c0392b; }
+.wd6 .cal-day, .cal-wd.wd6 { color: #2a5db0; }
+.cal-cell.today .cal-day { align-self: flex-start; background: var(--accent); color: #fff; border-radius: 50%; width: 22px; text-align: center; }
+.chip { display: block; width: 100%; min-width: 0; font: inherit; font-size: 12px; line-height: 1.5; text-align: left; padding: 1px 5px; border: 1px solid var(--line-strong); border-radius: 4px; background: #fff; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; text-decoration: none; }
+.chip:hover { border-color: var(--accent); }
+.chip.added { background: #eef3fb; border-color: #9fb9e3; color: var(--accent); font-weight: 600; }
+.chip.sel { outline: 2px solid var(--accent); outline-offset: -1px; }
+.cal-detail { margin: 10px 0 0; }
+.cal-detail .cd-text { flex: 1 1 14em; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+section > p.small { margin: 6px 0 0; }
+@media (max-width: 600px) {
+  .cal-cell { min-height: 64px; padding: 2px; }
+  .chip { font-size: 10px; padding: 0 3px; }
+}
+.sec-head { flex-wrap: wrap; }
+.sec-head .btn { white-space: nowrap; }
+@media (max-width: 600px) {
+  .cal-head h2 { flex-basis: 100%; }
+  .cal-head .cal-title { min-width: 0; flex: 1; }
+}
