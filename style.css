@@ -129,3 +129,6 @@ section > p.small { margin: 6px 0 0; }
   .cal-head h2 { flex-basis: 100%; }
   .cal-head .cal-title { min-width: 0; flex: 1; }
 }
+
+.cal-tbd { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 0; }
+.cal-tbd .chip { display: inline-block; width: auto; max-width: 16em; }

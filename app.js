@@ -26,6 +26,31 @@ const SCHEDULE = [
   { id: 'jwq26osa', short: 'JWQ 大阪', name: 'Japan Wildcard Qualifier 2026 Osaka', date: '2026-12-05' },
   { id: 'jwq26tyo', short: 'JWQ 東京', name: 'Japan Wildcard Qualifier 2026 Tokyo', date: '2026-12-06' },
   { id: 'wgp26', short: 'WGP 2026', name: 'World Grand Prix 2026', date: '2026-12-10', end: '2026-12-12' },
+  /* 2027年（2026-12-21 の公式のお知らせ「2027年以降の大会情報について」）。month は日程未定（その月の予定） */
+  { id: 'ecs27osa', short: 'ECS 大阪', name: 'Extra Championship 2027 大阪大会', date: '2027-01-10' },
+  { id: 'mc5', short: 'Masters Cup', name: 'Masters Cup Vol.5', date: '2027-02-05', end: '2027-02-06' },
+  { id: 'bo3sd5', short: 'BO3 Showdown', name: 'Shadowverse BO3 Showdown Vol.5', date: '2027-02-07', fmt: 'bo3' },
+  { id: 'jcs27s1', short: 'JCS S1', name: 'RAGE JCS 2027 Season 1', date: '2027-03-20', end: '2027-03-21' },
+  { id: 'gbf27s1', short: 'Girls Battle Fes', name: 'Shadowverse Girls Battle Fes 2027 Season 1', date: '2027-03-21' },
+  { id: 'mc6', short: 'Masters Cup', name: 'Masters Cup Vol.6', date: '2027-04-09', end: '2027-04-10' },
+  { id: 'bo3sd6', short: 'BO3 Showdown', name: 'Shadowverse BO3 Showdown Vol.6', date: '2027-04-11', fmt: 'bo3' },
+  { id: 'ecs27tyo', short: 'ECS 東京', name: 'Extra Championship 2027 東京大会', date: '2027-05-08' },
+  { id: 'gbf27s2', short: 'Girls Battle Fes', name: 'Shadowverse Girls Battle Fes 2027 Season 2', month: '2027-06' },
+  { id: 'mc7', short: 'Masters Cup', name: 'Masters Cup Vol.7', date: '2027-06-11', end: '2027-06-12' },
+  { id: 'bo3sd7', short: 'BO3 Showdown', name: 'Shadowverse BO3 Showdown Vol.7', date: '2027-06-13', fmt: 'bo3' },
+  { id: 'jcs27s2', short: 'JCS S2', name: 'RAGE JCS 2027 Season 2', month: '2027-07' },
+  { id: 'gbf27s3', short: 'Girls Battle Fes', name: 'Shadowverse Girls Battle Fes 2027 Season 3', month: '2027-07' },
+  { id: 'mc8', short: 'Masters Cup', name: 'Masters Cup Vol.8', month: '2027-08' },
+  { id: 'bo3sd8', short: 'BO3 Showdown', name: 'Shadowverse BO3 Showdown Vol.8', month: '2027-08', fmt: 'bo3' },
+  { id: 'ecs27aic', short: 'ECS 愛知', name: 'Extra Championship 2027 愛知大会', date: '2027-09-26' },
+  { id: 'mc9', short: 'Masters Cup', name: 'Masters Cup Vol.9', month: '2027-10' },
+  { id: 'bo3sd9', short: 'BO3 Showdown', name: 'Shadowverse BO3 Showdown Vol.9', month: '2027-10', fmt: 'bo3' },
+  { id: 'jcs27s3', short: 'JCS S3', name: 'RAGE JCS 2027 Season 3', month: '2027-11' },
+  { id: 'gbf27s4', short: 'Girls Battle Fes', name: 'Shadowverse Girls Battle Fes 2027 Season 4', month: '2027-11' },
+  { id: 'mc10', short: 'Masters Cup', name: 'Masters Cup Vol.10', month: '2027-12' },
+  { id: 'bo3sd10', short: 'BO3 Showdown', name: 'Shadowverse BO3 Showdown Vol.10', month: '2027-12', fmt: 'bo3' },
+  { id: 'wgp2728d12', short: 'WGP Day1・2', name: 'World Grand Prix 27-28 Day 1・Day 2', month: '2027-12' },
+  { id: 'wgp2728gf', short: 'WGP GF', name: 'World Grand Prix 27-28 Grand Finals', month: '2028-02' },
 ];
 
 const pad2 = n => String(n).padStart(2, '0');
@@ -111,8 +136,8 @@ function tourScore(t) {
 /* 決着していない最後の BO3 の回戦。新しい試合はここに続けて入る */
 const openMatch = t => { const m = t.matches[t.matches.length - 1]; return m && m.fmt === 'bo3' && !matchRes(m).res ? m : null; };
 const dayText = s => { const [y, m, d] = s.split('-').map(Number); return `${m}/${d}（${'日月火水木金土'[new Date(y, m - 1, d).getDay()]}）`; };
-const inSpan = (e, d) => d >= e.date && d <= (e.end && e.end > e.date ? e.end : e.date);
-const dateText = t => !t.date ? '' : dayText(t.date) + (t.end && t.end > t.date ? '〜' + dayText(t.end) : '');
+const inSpan = (e, d) => !!e.date && d >= e.date && d <= (e.end && e.end > e.date ? e.end : e.date);
+const dateText = t => !t.date ? (t.month ? `${Number(t.month.slice(5))}月予定（日程未定）` : '') : dayText(t.date) + (t.end && t.end > t.date ? '〜' + dayText(t.end) : '');
 
 /* ---------------- 画面 ---------------- */
 
@@ -143,6 +168,9 @@ function calendarHtml() {
       .concat(P.data.tours.filter(t => !t.sid && t.date && inSpan(t, d)).map(t => `<a class="chip added" href="#t=${encodeURIComponent(t.id)}" title="${esc(t.name)}">${esc(t.name)}</a>`));
     cells += `<div class="cal-cell wd${wd} ${d.slice(0, 7) === P.month ? '' : 'out'} ${d === today ? 'today' : ''}"><span class="cal-day">${Number(d.slice(8))}</span>${chips.join('')}</div>`;
   }
+  const chip = e => `<button class="chip ${mineOf(e.id) ? 'added' : ''} ${P.pick === e.id ? 'sel' : ''}" data-act="cal-pick" data-sid="${e.id}" title="${esc(e.name)}">${esc(e.short || e.name)}</button>`;
+  const tbd = SCHEDULE.filter(x => !x.date && x.month === P.month);
+  const tbdRow = tbd.length ? `<div class="cal-tbd"><span class="muted small">${m}月予定（日程未定）</span>${tbd.map(chip).join('')}</div>` : '';
   const e = SCHEDULE.find(x => x.id === P.pick), mine = e && mineOf(e.id);
   const detail = e ? `<div class="add-box cal-detail"><span class="cd-text"><b>${esc(e.name)}</b><span class="muted">${esc(dateText(e))}</span></span>
     ${mine ? `<a class="btn" href="#t=${encodeURIComponent(mine.id)}">記録を開く</a>` : `<button class="btn primary" data-act="cal-add" data-sid="${e.id}">自分の大会に追加</button>`}<button class="btn" data-act="cal-close">閉じる</button></div>` : '';
@@ -150,6 +178,7 @@ function calendarHtml() {
     <div class="sec-head cal-head"><h2>公式大会</h2>
       <button class="btn" data-act="month" data-v="-1">前の月</button><span class="cal-title">${y}年${m}月</span><button class="btn" data-act="month" data-v="1">次の月</button><button class="btn" data-act="month" data-v="0">今月</button></div>
     <div class="cal-grid">${'日月火水木金土'.split('').map((w, i) => `<div class="cal-wd wd${i}">${w}</div>`).join('')}${cells}</div>
+    ${tbdRow}
     ${detail}
     <p class="muted small">大会名を押すと、自分の大会に追加できます。追加済みの大会は青で表示します。</p>
   </section>`;
@@ -278,7 +307,7 @@ document.addEventListener('click', e => {
     case 'cal-add': {
       const s = SCHEDULE.find(x => x.id === ds.sid); if (!s) return;
       if (P.data.tours.some(t => t.sid === s.id)) return;
-      const x = makeTour(s.name, s.date, s.end, s.fmt, s.id); P.data.tours.push(x); P.pick = ''; save();
+      const x = makeTour(s.name, s.date || '', s.end || '', s.fmt, s.id); P.data.tours.push(x); P.pick = ''; save();
       location.hash = 't=' + encodeURIComponent(x.id); toast('追加しました'); break;
     }
     case 'tour-new': P.newTour = true; render(); $('#new-name').focus(); break;
